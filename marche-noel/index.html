@@ -100,7 +100,7 @@
   /* ====== LISTE DES TARIFS ====== */
   .tarifs { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; padding: 4mm 4mm 6mm; }
   .ligne { display: flex; align-items: baseline; }
-  .nom { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 42pt; line-height: 1.05; }
+  .nom { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 42pt; line-height: 1.05; white-space: nowrap; }
   .points { flex: 1; border-bottom: 1.3mm dotted var(--or); margin: 0 6mm; transform: translateY(-3.5mm); min-width: 15mm; }
   .prix { font-weight: 800; font-size: 54pt; color: var(--rouge); font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -.01em; }
   .prix .eur { font-size: .6em; margin-left: 1.5mm; }
@@ -114,8 +114,8 @@
   .dense .desc { font-size: 17pt; }
   /* Variante aérée (2-3 lignes) : on grossit */
   .tarifs.peu { justify-content: center; gap: 22mm; }
-  .peu .nom  { font-size: 54pt; }
-  .peu .prix { font-size: 76pt; }
+  .peu .nom  { font-size: 48pt; }
+  .peu .prix { font-size: 70pt; }
   .peu .desc { font-size: 22pt; }
   .peu .ruban { width: 20mm; height: 12mm; }
 
@@ -180,6 +180,7 @@ const AFFICHES = [
       { nom: "Chips",                                 prix: 1 },
       { nom: "Soft",                                  prix: 1 },
       { nom: "Tourtel",         desc: "Sans alcool",  prix: 2.5 },
+      { nom: "Vin chaud",                             prix: 3.5 },
       { nom: "Bud",                                   prix: 2.5 },
       { nom: "Coreff",                                prix: 2.5 },
       { nom: "Bière spéciale",                        prix: 3.5 },
@@ -191,7 +192,7 @@ const AFFICHES = [
     produits: [
       { nom: "Assiette de 6 huîtres", desc: "Ouvertes, à déguster sur place", prix: 5 },
       { nom: "12 huîtres",            desc: "À emporter",                      prix: 7 },
-      { nom: "Verre de vin blanc",                                             prix: 2 },
+      { nom: "Verre de vin blanc",                                             prix: 2.5 },
     ],
   },
   {
@@ -219,6 +220,8 @@ const AFFICHES = [
       { nom: "Miel",          desc: "Pot de 500 g", prix: 10 },
       { nom: "Miel",          desc: "1 kg",         prix: 15 },
       { nom: "Pain d'épices",                       prix: 8.5 },
+      { nom: "6 bières spéciales",                  prix: 15 },
+      { nom: "Bonbons",       desc: "Le sachet",    prix: 1 },
     ],
   },
 ];
