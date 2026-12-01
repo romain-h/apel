@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiches du Marché de Noël 2026 – validation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  /* ====== CHARTE ====== */
+  :root {
+    --creme: #F6EEDC;   /* fond */
+    --rouge: #A3192B;   /* titres & prix */
+    --vert:  #1F4D3A;   /* cadre, bandeau, sapins */
+    --or:    #B8893B;   /* filets, étoiles, flocons */
+    --encre: #2A1A14;   /* texte courant */
+    --gris:  #6E5D50;   /* descriptions */
+  }
+
+  @page { size: A3 portrait; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #1B2B24; }
+  body { font-family: "Inter", system-ui, sans-serif; color: #F6EEDC; }
+
+  /* ====== PAGE WEB DE VALIDATION (écran uniquement) ====== */
+  .intro { max-width: 1100px; margin: 0 auto; padding: 48px 24px 8px; text-align: center; }
+  .intro h2 { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 900;
+              font-size: clamp(32px, 6vw, 56px); color: #F2C66D; line-height: 1.1; }
+  .intro p { margin-top: 14px; font-size: 17px; line-height: 1.5; color: #d9cfb9; }
+  .intro .actions { margin-top: 22px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .intro button { font: 600 15px "Inter", sans-serif; color: #1B2B24; background: #F2C66D; border: 0;
+                  border-radius: 999px; padding: 11px 22px; cursor: pointer; }
+  .intro button.sec { background: transparent; color: #F6EEDC; border: 1.5px solid #B8893B; }
+
+  #affiches { --z: .4; display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 28px;
+              max-width: 1500px; margin: 0 auto; padding: 32px 20px 80px; }
+  .vignette { cursor: zoom-in; }
+  .vignette .page { zoom: var(--z); margin: 0; }
+  .vignette figcaption { margin-top: 12px; font-size: 15px; color: #d9cfb9; text-align: center; }
+  .vignette figcaption b { color: #F2C66D; margin-right: 6px; }
+  .vignette:hover .page { box-shadow: 0 0 0 4mm #F2C66D, 0 4mm 12mm rgba(0,0,0,.5); }
+  @media (max-width: 560px) { #affiches { --z: .3; } }
+
+  /* Affichage agrandi */
+  .loupe { position: fixed; inset: 0; background: rgba(10,18,14,.92); z-index: 50;
+           display: none; align-items: center; justify-content: center; cursor: zoom-out; }
+  .loupe.ouverte { display: flex; }
+  .loupe .page { margin: 0; }
+  .loupe .fermer { position: fixed; top: 14px; right: 20px; font-size: 34px; color: #F6EEDC; }
+  .loupe .nav { position: fixed; top: 50%; transform: translateY(-50%); font-size: 48px; color: #F6EEDC;
+                padding: 20px; cursor: pointer; user-select: none; }
+  .loupe .prec { left: 6px; } .loupe .suiv { right: 6px; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .page {
+    width: 297mm; height: 420mm;
+    margin: 10mm auto;
+    background: var(--creme);
+    position: relative; overflow: hidden;
+    box-shadow: 0 4mm 12mm rgba(0,0,0,.4);
+    display: flex; flex-direction: column;
+    padding: 22mm 26mm 0;
+    color: var(--encre);
+    font-family: "Inter", system-ui, sans-serif;
+    break-after: page; page-break-after: always;
+  }
+  .page:last-child { break-after: auto; page-break-after: auto; }
+  @media print {
+    html, body { background: none; }
+    .intro, .loupe, figcaption { display: none !important; }
+    #affiches { display: block; padding: 0; max-width: none; }
+    .vignette { margin: 0; }
+    .vignette .page { zoom: 1; }
+    .page { margin: 0; box-shadow: none; }
+  }
+
+  /* Double cadre vert + filet or */
+  .cadre { position: absolute; inset: 9mm; border: 1.4mm solid var(--vert); pointer-events: none; z-index: 2; }
+  .cadre::after { content: ""; position: absolute; inset: 2.6mm; border: .45mm solid var(--or); }
+  .flocon { position: absolute; color: var(--or); opacity: .55; }
+
+  /* ====== EN-TÊTE ====== */
+  header { text-align: center; position: relative; z-index: 1; }
+  .sur-titre {
+    font-weight: 600; font-size: 20pt; letter-spacing: .32em; text-transform: uppercase;
+    color: var(--vert); margin-top: 6mm;
+  }
+  h1 {
+    font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 900;
+    font-size: 150pt; line-height: 1; color: var(--rouge); margin-top: 4mm;
+    white-space: pre; padding: 0 22mm;   /* laisse la place aux flocons */
+  }
+  .sous-titre {
+    font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 700;
+    font-size: 26pt; color: var(--vert); margin-top: 3mm;
+  }
+  .separateur { display: block; margin: 7mm auto 0; width: 170mm; height: 12mm; color: var(--or); }
+
+  /* ====== LISTE DES TARIFS ====== */
+  .tarifs { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; padding: 4mm 4mm 6mm; }
+  .ligne { display: flex; align-items: baseline; }
+  .nom { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 42pt; line-height: 1.05; }
+  .points { flex: 1; border-bottom: 1.3mm dotted var(--or); margin: 0 6mm; transform: translateY(-3.5mm); min-width: 15mm; }
+  .prix { font-weight: 800; font-size: 54pt; color: var(--rouge); font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -.01em; }
+  .prix .eur { font-size: .6em; margin-left: 1.5mm; }
+  .desc { font-size: 19pt; color: var(--gris); margin-top: 1mm; }
+  .ruban { display: inline-block; width: 15mm; height: 9mm; margin-right: 5mm; vertical-align: .05em;
+           clip-path: polygon(0 0, 100% 0, 80% 50%, 100% 100%, 0 100%, 20% 50%); }
+
+  /* Variante dense (beaucoup de lignes) */
+  .dense .nom  { font-size: 36pt; }
+  .dense .prix { font-size: 46pt; }
+  .dense .desc { font-size: 17pt; }
+  /* Variante aérée (2-3 lignes) : on grossit */
+  .tarifs.peu { justify-content: center; gap: 22mm; }
+  .peu .nom  { font-size: 54pt; }
+  .peu .prix { font-size: 76pt; }
+  .peu .desc { font-size: 22pt; }
+  .peu .ruban { width: 20mm; height: 12mm; }
+
+  /* ====== VARIANTE "PRIX UNIQUE" ====== */
+  .unique { flex: 1; display: flex; align-items: center; justify-content: center; }
+  .medaillon {
+    width: 175mm; height: 175mm; border-radius: 50%;
+    border: 1.4mm solid var(--vert); outline: .45mm solid var(--or); outline-offset: 3mm;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  .medaillon .prix { font-size: 190pt; line-height: 1; }
+  .medaillon .prix .eur { font-size: .45em; margin-left: 3mm; }
+  .medaillon .libelle { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 700;
+                        font-size: 34pt; color: var(--vert); margin-top: 2mm; }
+
+  /* ====== PIED ====== */
+  .sapins { display: block; width: 100%; height: 34mm; position: relative; z-index: 1; flex: none; }
+  footer {
+    margin: 0 -26mm; padding: 9mm 26mm 20mm; flex: none;
+    background: var(--vert); color: var(--creme);
+    display: flex; justify-content: center; gap: 10mm; flex-wrap: wrap;
+  }
+  .pastille {
+    font-weight: 600; font-size: 21pt; padding: 3mm 8mm;
+    border: .6mm solid var(--or); border-radius: 20mm; white-space: nowrap;
+  }
+  .pastille b { color: #F2C66D; font-weight: 800; }
+</style>
+</head>
+<body>
+
+<!-- =====================================================
+     MODIFIER ICI : une entrée = une affiche A3
+     - titre : "\n" force un retour à la ligne ; la taille s'ajuste seule
+     - prix  : nombre (2.5 s'affiche "2,50")
+     - ruban : couleur optionnelle (pastille ruban devant le libellé)
+     - pied  : pastilles du bandeau vert (laisser [] pour un bandeau vide)
+     ===================================================== -->
+<script>
+const SUR_TITRE = "Marché de Noël 2026";
+const PIED_PAR_DEFAUT = ["Joyeux Noël !"];
+
+const AFFICHES = [
+  {
+    titre: "Maquillage",
+    sousTitre: "Pour petits et grands",
+    produits: [ { nom: "le maquillage", prix: 1 } ],
+  },
+  {
+    titre: "Photo avec\nle Père Noël",
+    sousTitre: "Repartez avec un souvenir magique",
+    produits: [
+      { nom: "Photo libre",    desc: "Avec votre propre appareil", prix: 1 },
+      { nom: "Photo imprimée", desc: "Tirage remis sur place",     prix: 2 },
+    ],
+  },
+  {
+    titre: "Buvette",
+    sousTitre: "Boissons & petite restauration",
+    produits: [
+      { nom: "Crêpe / Quiche",  desc: "La part",      prix: 1 },
+      { nom: "Chips",                                 prix: 1 },
+      { nom: "Soft",                                  prix: 1 },
+      { nom: "Tourtel",         desc: "Sans alcool",  prix: 2.5 },
+      { nom: "Bud",                                   prix: 2.5 },
+      { nom: "Coreff",                                prix: 2.5 },
+      { nom: "Bière spéciale",                        prix: 3.5 },
+    ],
+  },
+  {
+    titre: "Huîtres",
+    sousTitre: "& vin blanc",
+    produits: [
+      { nom: "Assiette de 6 huîtres", desc: "Ouvertes, à déguster sur place", prix: 5 },
+      { nom: "12 huîtres",            desc: "À emporter",                      prix: 7 },
+      { nom: "Verre de vin blanc",                                             prix: 2 },
+    ],
+  },
+  {
+    titre: "Pêche à la ligne",
+    sousTitre: "Tente ta chance !",
+    produits: [
+      { nom: "Lot ruban rouge", ruban: "#C8202F", prix: 1 },
+      { nom: "Lot ruban jaune", ruban: "#F2C230", prix: 2 },
+    ],
+  },
+  {
+    titre: "Peinture\nsur céramique",
+    sousTitre: "Atelier créatif",
+    produits: [ { nom: "l'atelier", prix: 5 } ],
+  },
+  {
+    titre: "Atelier bricolage",
+    sousTitre: "Parents / enfants",
+    produits: [ { nom: "l'atelier", prix: 2 } ],
+  },
+  {
+    titre: "Miel, pain d'épices\n& bières spéciales",
+    sousTitre: "Produits gourmands",
+    produits: [
+      { nom: "Miel",          desc: "Pot de 500 g", prix: 10 },
+      { nom: "Miel",          desc: "1 kg",         prix: 15 },
+      { nom: "Pain d'épices",                       prix: 8.5 },
+    ],
+  },
+];
+</script>
+
+<!-- Symboles SVG réutilisables -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="flocon" viewBox="-50 -50 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <g id="bras"><line x1="0" y1="0" x2="0" y2="-44"/><polyline points="-11,-35 0,-25 11,-35"/><polyline points="-8,-17 0,-10 8,-17"/></g>
+        <use href="#bras" transform="rotate(60)"/><use href="#bras" transform="rotate(120)"/>
+        <use href="#bras" transform="rotate(180)"/><use href="#bras" transform="rotate(240)"/><use href="#bras" transform="rotate(300)"/>
+      </g>
+    </symbol>
+    <symbol id="etoile" viewBox="-50 -50 100 100">
+      <path fill="currentColor" d="M0,-46 L11,-15 L44,-14 L18,6 L27,38 L0,19 L-27,38 L-18,6 L-44,-14 L-11,-15 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<section class="intro">
+  <h2>Affiches du Marché de Noël 2026</h2>
+  <p>Voici les affiches de tarifs, une par stand, au format A3.<br>
+     Cliquez sur une affiche pour l'agrandir. Merci de vérifier les intitulés et les prix.</p>
+  <div class="actions">
+    <button onclick="ouvrir(0)">Voir en grand</button>
+    <button class="sec" onclick="window.print()">Imprimer tout (A3)</button>
+  </div>
+</section>
+
+<div id="affiches"></div>
+
+<div class="loupe" id="loupe" onclick="fermer()">
+  <span class="fermer">×</span>
+  <span class="nav prec" onclick="event.stopPropagation(); naviguer(-1)">‹</span>
+  <span class="nav suiv" onclick="event.stopPropagation(); naviguer(1)">›</span>
+  <div id="loupeContenu"></div>
+</div>
+
+<script>
+  const prix = n => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace(".", ","))
+                    + '<span class="eur">€</span>';
+
+  const sapins = () => {
+    const sapin = (x, h) => {
+      const w = h * .62, y = 34;
+      let s = "";
+      for (let i = 0; i < 3; i++) {
+        const top = y - h + i * h * .26, base = y - h * .12 - (2 - i) * h * .2;
+        const half = w / 2 * (.55 + i * .22);
+        s += `<polygon points="${x},${top} ${x + half},${base} ${x - half},${base}" fill="var(--vert)"/>`;
+      }
+      return s + `<rect x="${x - 1.2}" y="${y - h * .14}" width="2.4" height="${h * .14}" fill="var(--vert)"/>`;
+    };
+    let s = "";
+    [14, 20, 11, 24, 16, 31, 16, 24, 11, 20, 14].forEach((h, i) => {
+      const x = 12.25 + i * 22;
+      s += sapin(x, h);
+      if (h === 31) s += `<use href="#etoile" x="${x - 3.5}" y="${34 - h - 5.5}" width="7" height="7" style="color:var(--or)"/>`;
+    });
+    return `<svg class="sapins" viewBox="0 0 245 34" preserveAspectRatio="xMidYMax meet">${s}</svg>`;
+  };
+
+  const flocons = `
+    <svg class="flocon" style="top:24mm;left:24mm;width:22mm;height:22mm"><use href="#flocon"/></svg>
+    <svg class="flocon" style="top:52mm;left:44mm;width:12mm;height:12mm"><use href="#flocon"/></svg>
+    <svg class="flocon" style="top:24mm;right:24mm;width:22mm;height:22mm"><use href="#flocon"/></svg>
+    <svg class="flocon" style="top:52mm;right:44mm;width:12mm;height:12mm"><use href="#flocon"/></svg>`;
+
+  const separateur = `
+    <svg class="separateur" viewBox="0 0 170 12">
+      <line x1="0" y1="6" x2="72" y2="6" stroke="currentColor" stroke-width=".8"/>
+      <line x1="98" y1="6" x2="170" y2="6" stroke="currentColor" stroke-width=".8"/>
+      <circle cx="76" cy="6" r="1.3" fill="currentColor"/><circle cx="94" cy="6" r="1.3" fill="currentColor"/>
+      <use href="#etoile" x="79" y="0" width="12" height="12"/>
+    </svg>`;
+
+  const corps = a => {
+    if (a.produits.length === 1) {
+      const p = a.produits[0];
+      return `<main class="unique"><div class="medaillon">
+                <div class="prix">${prix(p.prix)}</div>
+                ${p.nom ? `<div class="libelle">${p.nom}</div>` : ""}
+              </div></main>`;
+    }
+    return `<main class="tarifs ${a.produits.length > 6 ? "dense" : a.produits.length <= 3 ? "peu" : ""}">` +
+      a.produits.map(p => `
+        <div class="item">
+          <div class="ligne">
+            <span class="nom">${p.ruban ? `<span class="ruban" style="background:${p.ruban}"></span>` : ""}${p.nom}</span>
+            <span class="points"></span>
+            <span class="prix">${prix(p.prix)}</span>
+          </div>
+          ${p.desc ? `<div class="desc">${p.desc}</div>` : ""}
+        </div>`).join("") + `</main>`;
+  };
+
+  const titreSimple = t => t.replace(/\n/g, " ");
+  document.getElementById("affiches").innerHTML = AFFICHES.map((a, i) => `
+    <figure class="vignette" onclick="ouvrir(${i})">
+    <section class="page">
+      <div class="cadre"></div>
+      ${flocons}
+      <header>
+        <div class="sur-titre">${SUR_TITRE}</div>
+        <h1>${a.titre}</h1>
+        ${a.sousTitre ? `<div class="sous-titre">${a.sousTitre}</div>` : ""}
+        ${separateur}
+      </header>
+      ${corps(a)}
+      ${sapins()}
+      <footer>${(a.pied ?? PIED_PAR_DEFAUT).map(t => `<span class="pastille">${t}</span>`).join("")}</footer>
+    </section>
+    <figcaption><b>${i + 1}</b>${titreSimple(a.titre)}</figcaption>
+    </figure>`).join("");
+
+  // Ajuste la taille des titres pour qu'ils tiennent dans la largeur
+  const ajusterTitres = () => document.querySelectorAll("h1").forEach(h => {
+    let pt = 150;
+    h.style.fontSize = pt + "pt";
+    while (h.scrollWidth > h.clientWidth && pt > 40) h.style.fontSize = (pt -= 2) + "pt";
+    const lignes = h.textContent.split("\n").length;
+    if (lignes > 1) h.style.fontSize = Math.min(pt, 115) + "pt";
+  });
+  ajusterTitres();
+
+  // Loupe : affiche une affiche en grand, navigation ← →
+  let courante = -1;
+  const loupe = document.getElementById("loupe"), contenu = document.getElementById("loupeContenu");
+  function ouvrir(i) {
+    courante = (i + AFFICHES.length) % AFFICHES.length;
+    const page = document.querySelectorAll(".vignette .page")[courante].cloneNode(true);
+    contenu.innerHTML = ""; contenu.appendChild(page);
+    const zoom = Math.min((innerHeight * .94) / (420 * 3.7795), (innerWidth * .9) / (297 * 3.7795));
+    page.style.zoom = zoom;
+    loupe.classList.add("ouverte");
+  }
+  function fermer() { loupe.classList.remove("ouverte"); courante = -1; }
+  function naviguer(d) { ouvrir(courante + d); }
+  addEventListener("keydown", e => {
+    if (courante < 0) return;
+    if (e.key === "Escape") fermer();
+    if (e.key === "ArrowRight") naviguer(1);
+    if (e.key === "ArrowLeft") naviguer(-1);
+  });
+  addEventListener("resize", () => { if (courante >= 0) ouvrir(courante); });
+  document.fonts.ready.then(ajusterTitres);
+</script>
+</body>
+</html>
